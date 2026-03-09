@@ -1,0 +1,623 @@
+..<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SuperCar Dealership offers quality used and new cars at affordable prices. Book a test drive today or browse our full inventory online.">
+<meta name="keywords" content="car dealership, used cars, buy cars, test drive, auto sales">
+<meta name="author" content="SuperCar Dealership">
+<title>SuperCar Dealership | Buy Quality Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<div class="logo">SuperCar Dealership</div>
+
+<div class="nav-links" id="navLinks">
+<a href="#">Home</a>
+<a href="#inventory">Inventory</a>
+<a href="#financing">Financing</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="burger" id="burger">
+<div></div>
+<div></div>
+<div></div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero-content">
+    <h1>Book Your Test Drive <br>in 60 Seconds</h1>
+    <p>Drive Home Today. Fast Approval. No Pressure Sales.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn">Book Test Drive</a>
+    </div>
+    <p class="fast-response">⚡ We respond within 5 minutes during business hours.</p>
+    
+  </div>
+</header>
+
+<div style="background:#fff;padding:15px;text-align:center;font-weight:600;">
+✔ Fast Approval  ✔ All Credit Accepted  ✔ No Hidden Fees  ✔ 500+ Cars Sold
+</div>
+
+<!-- FEATURED INVENTORY -->
+<section class="container hidden" id="inventory">
+<h2 class="section-title">Featured Inventory</h2>
+<div class="cars">
+<div class="car-card">
+<img src="Images/2023 Toyota Camry.jfif.png">
+<div class="car-card-content">
+<h3>2023 Toyota Camry</h3>
+<p>$25,000 | 10,000 miles</p>
+<a href="#contact" class="btn" 
+onclick="selectVehicle('2023 Toyota Camry')">
+Book Test Drive
+</a>
+</div>
+</div>
+
+<div class="car-card">
+    <div class="badge">Only 2 Left</div>
+<img src="Images/2022 honda civic.png">
+<div class="car-card-content">
+<h3>2022 Honda Civic</h3>
+<p>$20,000 | 8,000 miles</p>
+<a href="#contact" class="btn" 
+onclick="selectVehicle('2022 Honda Civic')">
+Book Test Drive
+</a>
+</div>
+</div>
+
+<div class="car-card">
+<img src="Images/2023 ford explorer.jfif.png">
+<div class="car-card-content">
+<h3>2023 Ford Explorer</h3>
+<p>$32,000 | 5,000 miles</p>
+<a href="#contact" class="btn" 
+onclick="selectVehicle('2023 Ford Explorer')">
+Book Test Drive
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="brand-section">
+  <h2>Select Brand</h2>
+  <div class="brand-buttons">
+    <button onclick="filterCars('Toyota')"><img src="Images/Toyota.png"> </button>
+    <button onclick="filterCars('Lexus')"><img src="Images/Lexus.png"></button>
+    <button onclick="filterCars('Ford')"><img src="Images/ford.png"></button>
+    <button onclick="filterCars('Honda')"><img src="Images/honda.png"></button>
+    <button onclick="filterCars('All')">All</button>
+  </div>
+</section>
+
+<section class="inventory-section">
+  <h2>Available Vehicles</h2>
+  <div id="car-list" class="car-grid"></div>
+</section>
+
+<section class="info-section hidden">
+  <div class="container">
+    <h2 class="section-title">Trusted by 500+ Happy Drivers</h2>
+    <div class="info-grid">
+      <div>
+        <h3>⭐⭐⭐⭐⭐ 4.8/5 Rating</h3>
+        <p>"Fast approval and smooth process. Drove home same day!"</p>
+        <strong>- Michael R.</strong>
+      </div>
+      <div>
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>"Best dealership experience I've had. No pressure."</p>
+        <strong>- Sarah T.</strong>
+      </div>
+      <div>
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>"Booked online and got a call in 3 minutes."</p>
+        <strong>- David K.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <h2>Book Your Test Drive</h2>
+  <form id="testDriveForm">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <input type="text" name="vehicle" id="vehicleInput" placeholder="Vehicle Model" readonly>
+    <button type="submit" class="luxury-btn">Submit Request</button>
+  </form>
+  <p id="formMessage"></p>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="info-section hidden">
+  <div class="container">
+    <h2 class="section-title">Why Drivers Choose Apex Auto Group</h2>
+    <div class="info-grid">
+
+      <div>
+        <h3>⚡ 5-Minute Response Time</h3>
+        <p>Book online and get contacted fast. No waiting. No chasing.</p>
+      </div>
+
+      <div>
+        <h3>🚗 Same-Day Drive Home</h3>
+        <p>Find it. Test it. Finance it. Drive it home today.</p>
+      </div>
+
+      <div>
+        <h3>💰 Flexible Financing</h3>
+        <p>All credit types welcome. We work with multiple lenders.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINANCING -->
+<section class="container hidden" id="financing">
+<h2 class="section-title">Flexible Financing Options</h2>
+<p style="text-align:center; max-width:800px; margin:auto;">
+We work with multiple lenders to offer competitive auto loan rates. Whether you have good credit, bad credit, or no credit, we help you secure the best possible deal.
+</p>
+</section>
+
+<section class="info-section">
+  <div class="container">
+    <h2 class="section-title">About SuperCar Dealership</h2>
+    <p style="max-width:800px;margin:auto;text-align:center;">
+      Supercar dealership has proudly served drivers in Houston, Texas with quality pre-owned and new vehicles. Our mission is simple: transparent pricing, fast approvals, and a stress-free buying experience.
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="container hidden">
+<h2 class="section-title">Frequently Asked Questions</h2>
+<div class="faq-item">
+<h4>Do you offer financing?</h4>
+<p>Yes, we offer financing options for all credit types.</p>
+</div>
+<div class="faq-item">
+<h4>Can I schedule a test drive online?</h4>
+<p>Yes, use our contact form to book your appointment instantly.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="container hidden" id="contact">
+<h2 class="section-title">Book Your Test Drive Now</h2>
+
+<p style="text-align:center; margin-bottom:20px;">
+Limited slots available this week. Secure yours now.
+</p>
+
+<section class="random-div">
+  <h2 style="font-size:2rem;margin-bottom:20px;">
+    Vehicles Sell Fast in This Market
+  </h2>
+  <p style="max-width:700px;margin:auto;margin-bottom:30px;">
+    Don’t lose your preferred model to another buyer. Secure your test drive today.
+  </p>
+  <a href="#contact" class="btn">Reserve My Test Drive</a>
+</section>
+
+
+</section>
+
+<section class="info-section">
+  <div class="container">
+    <h2 class="section-title">Visit Our Showroom</h2>
+    <div class="info-grid">
+      <div>
+        <h3>Address</h3>
+        <p>No 9 Anyabuike Street <br>New Owerri Imo State</p>
+      </div>
+      <div>
+        <h3>Phone</h3>
+        <p>(+234) 8138-065-824</p>
+      </div>
+      <div>
+        <h3>Business Hours</h3>
+        <p>Mon–Sat: 9AM – 7PM<br>Sunday: Closed</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+<p>&copy; 2026 SuperCar Dealership | All Rights Reserved</p>
+</footer>
+
+<script>
+// BURGER MENU
+
+const burger = document.getElementById("burger");
+const navLinks = document.getElementById("navLinks");
+
+burger.addEventListener("click", function(e){
+  navLinks.classList.toggle("active");
+  burger.classList.toggle("active");
+  e.stopPropagation(); // prevent outside click trigger
+});
+
+// Close when clicking outside
+document.addEventListener("click", function(event){
+  const clickInsideNav = navLinks.contains(event.target);
+  const clickOnBurger = burger.contains(event.target);
+
+  if(!clickInsideNav && !clickOnBurger){
+    navLinks.classList.remove("active");
+    burger.classList.remove("active");
+  }
+});
+
+// SCROLL ANIMATION
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el);
+});
+
+// Track call clicks
+document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
+  link.addEventListener("click", ()=>{
+    console.log("Call button clicked");
+  });
+});
+
+// Track booking clicks
+document.querySelectorAll('a[href="#contact"]').forEach(link=>{
+  link.addEventListener("click", ()=>{
+    console.log("Book button clicked");
+  });
+});
+
+// Track form submission
+document.querySelector("form").addEventListener("submit", ()=>{
+  console.log("Form submitted");
+});
+
+
+const cars = [
+
+  // TOYOTA
+  {
+    brand: "Toyota",
+    model: "Camry",
+    year: 2022,
+    price: 22000,
+    image: "images/2022 toyota camry..png",
+    stock: 3,
+    viewed: 8
+  },
+  {
+    brand: "Toyota",
+    model: "Corolla",
+    year: 2021,
+    price: 18000,
+    image: "images/2021 toyota corolla.png",
+    stock: 4,
+    viewed: 18
+  },
+  {
+    brand: "Toyota",
+    model: "RAV4",
+    year: 2023,
+    price: 27000,
+    image: "images/2023 rav4.png",
+    stock: 7,
+    viewed: 12
+  },
+  {
+    brand: "Toyota",
+    model: "Highlander",
+    year: 2022,
+    price: 35000,
+    image: "images/2022 high lander.png",
+    stock: 5,
+    viewed: 12
+  },
+
+  // LEXUS
+  {
+    brand: "Lexus",
+    model: "RX 350",
+    year: 2023,
+    price: 45000,
+    image: "images/2023 rx 350.png",
+    stock: 3,
+    viewed: 16
+  },
+  {
+    brand: "Lexus",
+    model: "ES 350",
+    year: 2022,
+    price: 42000,
+    image: "images/2022 es 350.png",
+    stock: 8,
+    viewed: 14
+  },
+  {
+    brand: "Lexus",
+    model: "NX 300",
+    year: 2021,
+    price: 39000,
+    image: "images/nx 300 2021.png",
+    stock: 4,
+    viewed: 13
+  },
+  {
+    brand: "Lexus",
+    model: "GX 460",
+    year: 2023,
+    price: 58000,
+    image: "images/gx 460.png",
+      stock: 5,
+    viewed: 20
+  },
+
+  // FORD
+  {
+    brand: "Ford",
+    model: "Explorer",
+    year: 2022,
+    price: 32000,
+    image: "images/ford explorer.png",
+      stock: 5,
+    viewed: 10
+  },
+  {
+    brand: "Ford",
+    model: "F-150",
+    year: 2023,
+    price: 41000,
+    image: "images/ford f-150.png",
+      stock: 3,
+    viewed: 9
+  },
+  {
+    brand: "Ford",
+    model: "Escape",
+    year: 2021,
+    price: 25000,
+    image: "images/ford escape.png",
+      stock: 2,
+    viewed: 9
+  },
+  {
+    brand: "Ford",
+    model: "Edge",
+    year: 2022,
+    price: 30000,
+    image: "images/ford edge.png",
+      stock: 3,
+    viewed: 10
+  },
+
+  // HONDA
+  {
+    brand: "Honda",
+    model: "Accord",
+    year: 2022,
+    price: 24000,
+    image: "images/honda accord.png",
+      stock: 5,
+    viewed: 11
+  },
+  {
+    brand: "Honda",
+    model: "Civic",
+    year: 2023,
+    price: 21000,
+    image: "images/2022 honda civic.png",
+      stock: 3,
+    viewed: 18
+  },
+  {
+    brand: "Honda",
+    model: "CR-V",
+    year: 2022,
+    price: 29000,
+    image: "images/honda crv.png",
+      stock: 5,
+    viewed: 12
+  },
+  {
+    brand: "Honda",
+    model: "Pilot",
+    year: 2023,
+    price: 37000,
+    image: "images/honda pilot.png",
+      stock: 4,
+    viewed: 11
+  }
+
+];
+
+
+function displayCars(carArray) {
+  const carList = document.getElementById("car-list");
+  carList.innerHTML = "";
+
+ carArray.forEach((car, index) => {
+  carList.innerHTML += `
+  <div class="car-card" onclick="openModal(${index})">
+    <img src="${car.image}" alt="${car.brand} ${car.model}">
+    <h3>${car.year} ${car.brand} ${car.model}</h3>
+    <p>$${car.price.toLocaleString()}</p>
+    <button class="book-btn">Book Test Drive</button>
+  </div>
+    `;
+  });
+}
+
+function filterCars(brand) {
+  if (brand === "All") {
+    displayCars(cars);
+  } else {
+    const filtered = cars.filter(car => car.brand === brand);
+    displayCars(filtered);
+  }
+}
+
+function openModal(index) {
+  const car = cars[index];
+  const modal = document.getElementById("carModal");
+  const modalBody = document.getElementById("modal-body");
+
+  
+  const stockRandom = Math.floor(Math.random() * 5) + 1; // 1–5
+const viewedRandom = Math.floor(Math.random() * 15) + 5; // 5–20
+
+
+
+ modalBody.innerHTML = `
+  <div class="modal-hero">
+    <img src="${car.image}" alt="${car.brand} ${car.model}">
+    <div class="price-badge">$${car.price.toLocaleString()}</div>
+  </div>
+
+  <div class="modal-details">
+    <h2>${car.year} ${car.brand} ${car.model}</h2>
+    <p class="tagline">Premium Condition • Fully Inspected • Ready to Drive</p>
+
+    <div class="spec-grid">
+      <div><strong>Mileage</strong><span>15,000 miles</span></div>
+      <div><strong>Transmission</strong><span>Automatic</span></div>
+      <div><strong>Fuel Type</strong><span>Petrol</span></div>
+      <div><strong>Engine</strong><span>2.5L</span></div>
+    </div>
+
+    <div class="urgency-box">
+      <p>⚠ Only ${stockRandom} Left in Stock!</p>
+      <p>👀 ${viewedRandom} People Viewed This Today</p>
+    </div>
+
+    <button class="luxury-btn">Schedule Test Drive</button>
+    
+
+  </div>
+`;
+const bookBtn = modalBody.querySelector(".luxury-btn");
+
+bookBtn.addEventListener("click", function() {
+  document.getElementById("vehicleInput").value =
+    car.year + " " + car.brand + " " + car.model;
+
+  closeModal();
+
+  document.getElementById("contact")
+    .scrollIntoView({ behavior: "smooth" });
+});
+
+
+  modal.style.display = "flex";
+  document.body.style.overflow = "hidden"; // LOCK SCROLL
+}
+
+function closeModal() {
+  document.getElementById("carModal").style.display = "none";
+  document.body.style.overflow = "auto"; // UNLOCK SCROLL
+}
+
+// Load all cars on page load
+displayCars(cars);
+
+</script>
+<div class="mobile-cta">
+  <a href="tel:+2348138065824">
+    <!-- Phone icon SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="icon" viewBox="0 0 16 16">
+      <path d="M3.654 1.328a.678.678 0 0 1 .737-.14l2.897 1.16c.329.132.507.486.454.844l-.547 3.284a.678.678 0 0 1-.607.566l-1.292.172a11.075 11.075 0 0 0 4.516 4.516l.172-1.292a.678.678 0 0 1 .566-.607l3.284-.547a.678.678 0 0 1 .844.454l1.16 2.897a.678.678 0 0 1-.14.737l-2.1 2.1a1.745 1.745 0 0 1-1.82.44c-2.11-.678-4.314-2.432-6.2-4.318-1.886-1.886-3.64-4.09-4.318-6.2a1.745 1.745 0 0 1 .44-1.82l2.1-2.1z"/>
+    </svg>
+    Call Sales
+  </a>
+  <a href="#contact">
+    <!-- Car icon SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="icon" viewBox="0 0 16 16">
+      <path d="M4 9.5A1.5 1.5 0 1 0 5.5 11 1.5 1.5 0 0 0 4 9.5zm8 0A1.5 1.5 0 1 0 13.5 11 1.5 1.5 0 0 0 12 9.5zM0 5.5A2.5 2.5 0 0 1 2.5 3h11A2.5 2.5 0 0 1 16 5.5V10a2.5 2.5 0 0 1-2.5 2.5H2.5A2.5 2.5 0 0 1 0 10V5.5z"/>
+    </svg>
+    Book Test Drive
+  </a>
+</div>
+<!-- Vehicle Modal -->
+<div id="carModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+
+  emailjs.init("-HjyFNJhUpMq4hckZ");
+
+  // Handle Test Drive Form Submission
+  document.getElementById("testDriveForm")
+  .addEventListener("submit", function(e){
+    e.preventDefault();
+
+const name = this.name.value;
+const email = this.email.value;
+const phone = this.phone.value;
+const vehicle = this.vehicle.value;
+
+
+/* SEND EMAIL HERE */
+
+emailjs.send("service_rp0z9cg","template_m5nfcss",{
+  name: name,
+  email: email,
+  phone: phone,
+  vehicle: vehicle
+});
+
+// Send confirmation email to customer
+emailjs.send("service_rp0z9cg","template_8crw928",{
+  name: name,
+  email: email,
+  vehicle: vehicle
+});
+
+
+const message = document.getElementById("formMessage");
+
+message.style.color = "green";
+message.innerText =
+"Thanks " + name + "! Your test drive request for " + vehicle + " was sent.";
+
+this.reset();
+
+ })
+ .catch((err) => {
+      const message = document.getElementById("formMessage");
+      message.style.color = "red";
+      message.innerText = "Oops! Something went wrong. Please try again.";
+      console.error("EmailJS error:", err);
+    });
+
+</script>
+
+</body>
+</html>
